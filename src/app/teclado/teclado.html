@@ -1,0 +1,18 @@
+<div class="text-center mb-4">
+  <div *ngFor="let fila of filasLetras()" class="d-flex justify-content-center mb-1">
+    <button
+      *ngFor="let letra of fila"
+      class="btn m-1"
+      style="width: 45px; height: 45px; font-size: 1.2rem; font-weight: bold; border-width: 2px;"
+      [ngClass]="{
+        'btn-success': letrasAdivinadas.includes(letra),
+        'btn-danger': letrasErradas.includes(letra)
+      }"
+      [style.borderColor]="letrasAdivinadas.includes(letra) || letrasErradas.includes(letra) ? '' : 'purple'"
+      [style.color]="letrasAdivinadas.includes(letra) || letrasErradas.includes(letra) ? '' : 'purple'"
+      [disabled]="letrasAdivinadas.includes(letra) || letrasErradas.includes(letra)"
+      (click)="seleccionar(letra)">
+      {{ letra }}
+    </button>
+  </div>
+</div>
